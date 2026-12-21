@@ -1,4 +1,4 @@
-import { Telegraf, Markup } from "telegraf";
+import { Telegraf, Markup, Input} from "telegraf";
 import { createClient } from "@supabase/supabase-js";
 import dotenv from "dotenv";
 import crypto from "crypto";
@@ -35,17 +35,20 @@ bot.start(async (ctx) => {
         );
     }
 
-    return ctx.reply(
-        `Welcome ${user.first_name}! 👋\n\n` +
-        "Join our exclusive private community.\n\n" +
-        "⭐ Lifetime Membership: 90 Stars\n\n" +
-        "Pay once and enjoy lifetime access.",
-        Markup.inlineKeyboard([
-            Markup.button.callback(
+    return ctx.replyWithPhoto(
+        Input.fromLocalFile("./assets/welcome.jpeg"),
+        {
+            caption: `Welcome ${user.first_name}! 👋\n\n` +
+            "Join our exclusive private community.\n\n" +
+            "⭐ Lifetime Membership: 90 Stars\n\n" +
+            "Pay once and enjoy lifetime access.",
+            ...Markup.inlineKeyboard([
+                Markup.button.callback(
                 "⭐ Join Now – 90 Stars",
                 "buy_lifetime"
             )
         ])
+    }
     );
 });
 
